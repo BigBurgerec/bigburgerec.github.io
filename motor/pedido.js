@@ -36,7 +36,7 @@
 
   /* ---------- Carta ---------- */
   const itemHtml = (i, c) => `
-              <li class="pd-item${i.foto ? ' con-foto' : ''}">
+              <li class="pd-item${i.foto ? (M.fotos_mini ? ' con-foto mini' : ' con-foto') : ''}">
                 ${i.foto ? `<img class="pd-foto" src="${esc(i.foto.src)}" alt="${esc(i.foto.alt)}" width="${esc(i.foto.w)}" height="${esc(i.foto.h)}" loading="lazy">` : ''}
                 <div class="pd-info">
                   <h3>${esc(i.nombre)}</h3>

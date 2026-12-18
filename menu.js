@@ -44,7 +44,13 @@ window.MENU = {
               "n": "Tomate"
             }
           ],
-          "combo": "Combo Full Premium: incluye Jamaica 500 ml y papitas chips"
+          "combo": "Combo Full Premium: incluye Jamaica 500 ml y papitas chips",
+          "foto": {
+            "src": "assets/menu-roasted-beef.webp",
+            "alt": "Roasted Beef en pan ciabatta",
+            "w": 280,
+            "h": 280
+          }
         },
         {
           "id": "pulled-pork",
@@ -80,7 +86,13 @@ window.MENU = {
               "n": "Tomate"
             }
           ],
-          "combo": "Combo Full Premium: incluye Jamaica 500 ml y papitas chips"
+          "combo": "Combo Full Premium: incluye Jamaica 500 ml y papitas chips",
+          "foto": {
+            "src": "assets/menu-pulled-pork.webp",
+            "alt": "Pulled Pork en pan ciabatta",
+            "w": 280,
+            "h": 280
+          }
         },
         {
           "id": "big-gold",
@@ -160,7 +172,13 @@ window.MENU = {
               "n": "Salsa de tomate"
             }
           ],
-          "mejora": "up-doble"
+          "mejora": "up-doble",
+          "foto": {
+            "src": "assets/menu-portobello.webp",
+            "alt": "Portobello con champiñón, tocino y labneh",
+            "w": 280,
+            "h": 280
+          }
         }
       ]
     },
@@ -207,7 +225,13 @@ window.MENU = {
               "n": "Salsa de tomate"
             }
           ],
-          "mejora": "up-doble"
+          "mejora": "up-doble",
+          "foto": {
+            "src": "assets/menu-americana.webp",
+            "alt": "Americana con tocino, cheddar y cebolla",
+            "w": 280,
+            "h": 280
+          }
         },
         {
           "id": "tocino-lovers",
@@ -541,5 +565,6 @@ window.MENU = {
     "guardar": "Guardar cambios",
     "extras_titulo": "Agrega extras"
   },
-  "saltos": true
+  "saltos": true,
+  "fotos_mini": true
 };

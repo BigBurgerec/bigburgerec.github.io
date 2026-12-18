@@ -95,6 +95,11 @@
 .pd-lista .pd-item.con-foto { flex-wrap: wrap; align-items: stretch; }
 .pd-lista .pd-item .pd-foto { width: 100%; height: 220px; object-fit: cover; border-radius: 7px; }
 .pd-lista .pd-item.con-foto .pd-info { flex: 1 1 60%; }
+/* menu.fotos_mini: foto cuadrada a la izquierda, la carta no se alarga */
+.pd-lista .pd-item.con-foto.mini { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 14px; align-items: start; }
+.pd-lista .pd-item.mini .pd-foto { grid-row: span 2; width: 96px; height: 96px; border-radius: 12px; }
+.pd-lista .pd-item.mini .pd-acc { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; }
+@media (min-width: 760px) { .pd-lista .pd-item.con-foto.mini { grid-template-columns: 120px minmax(0, 1fr); } .pd-lista .pd-item.mini .pd-foto { width: 120px; height: 120px; } }
 
 /* Sugerencia al revisar el pedido (menu.sugerir, ej. bebidas): botones de un toque que se suman al carrito */
 .pd-sugerir { margin: 6px 0 14px; }
