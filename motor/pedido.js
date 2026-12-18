@@ -13,7 +13,15 @@
   const items = new Map(), extras = new Map(M.extras.map(e => [e.id, e]));
   M.categorias.forEach(c => c.items.forEach(i => items.set(i.id, { ...i, conExtras: c.extras })));
 
-  const carrito = [];           // { id, extras: [ids], cant }
+  const carrito = [];           // { id, extras: [ids, se repiten por cantidad], cant, quitar: [ingredientes] }
+  /* menu.personalizar (opt-in, origen Big Burger): cada burger se arma en una ficha — quitar ingredientes, extras por cantidad, mejora (doble carne) y bebida —
+     y cada línea del carrito se puede editar. Sin ese bloque todo funciona como antes (extras con casillas). */
+  const P = M.personalizar || null;
+  const sinTxt = n => 'Sin ' + n.charAt(0).toLowerCase() + n.slice(1);
+  const cuenta = xs => xs.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map());
+  const detalle = l => (l.quitar || []).map(sinTxt).join(', ');
+  const extrasTxt = l => [...cuenta(l.extras)].map(([x, k]) => (extras.get(x) || items.get(x)).nombre + (k > 1 ? ' ×' + k : '')).join(', ');
+  const precioDe = x => (extras.get(x) || items.get(x)).precio;
   const datos = { tipo: R ? 'reserva' : '', dia: '', franja: 'Mañana', nombre: '', celular: '', retiro: 'Lo antes posible', direccion: '', referencia: '', ubicacion: '', nota: '', sector: '', cuando: 'ahora', hora: '' };
   /* Nivel 3 (Premium): la página activa D.sectores (envío por sector) y D.programar (pedido para más tarde). */
   const sectores = () => Array.isArray(D.sectores) ? D.sectores : null;
@@ -22,7 +30,7 @@
     const sc = sectores(); if (sc) { const x = sc.find(z => z.nombre === datos.sector); return x ? x.costo : null; }
     return D.envio;
   };
-  const precioLinea = l => (items.get(l.id).precio + l.extras.reduce((s, x) => s + extras.get(x).precio, 0)) * l.cant;
+  const precioLinea = l => (items.get(l.id).precio + l.extras.reduce((s, x) => s + precioDe(x), 0)) * l.cant;
   const subtotal = () => carrito.reduce((s, l) => s + precioLinea(l), 0);
   const unidades = () => carrito.reduce((s, l) => s + l.cant, 0);
 
@@ -62,7 +70,7 @@
     raiz.addEventListener('click', e => {
       const b = e.target.closest('[data-add]'); if (!b) return;
       const it = items.get(b.dataset.add);
-      it.conExtras ? abrirExtras(it) : agregar(it.id, []);
+      it.conExtras ? (P ? abrirFicha(it) : abrirExtras(it)) : agregar(it.id, []);
     });
     montarBarra();
   }
@@ -101,14 +109,64 @@
 
   function abrirProducto(id) {
     const it = items.get(id); if (!it) return;
-    it.conExtras ? abrirExtras(it) : agregar(it.id, []);
+    it.conExtras ? (P ? abrirFicha(it) : abrirExtras(it)) : agregar(it.id, []);
   }
 
-  function agregar(id, xs) {
-    const clave = id + '|' + [...xs].sort().join(',');
-    const l = carrito.find(l => l.id + '|' + [...l.extras].sort().join(',') === clave);
-    l ? l.cant++ : carrito.push({ id, extras: xs, cant: 1 });
+  const claveDe = (id, xs, q) => id + '|' + [...xs].sort().join(',') + '|' + [...(q || [])].sort().join(',');
+  function agregar(id, xs, cant = 1, quitar = [], pos = carrito.length) {   // pos: al editar, la línea vuelve a su lugar
+    const l = carrito.find(l => claveDe(l.id, l.extras, l.quitar) === claveDe(id, xs, quitar));
+    l ? l.cant += cant : carrito.splice(pos, 0, { id, extras: xs, cant, quitar });
     montarBarra(); actualizarBarra(true);
+  }
+
+  /* Ficha de la burger (menu.personalizar): n = índice de la línea del carrito cuando se edita. */
+  function abrirFicha(it, n = null) {
+    const ed = n == null ? null : carrito[n], cfg = { ing: it.ingredientes, mejora: it.mejora, combo: it.combo };   // en la carta: item.ingredientes [{n, fijo, x}], item.mejora, item.combo
+    const ing = cfg.ing || [], quitar = new Set(ed ? ed.quitar : []);
+    const cant0 = ed ? cuenta(ed.extras) : new Map();
+    const xs = new Map(M.extras.filter(e => !e.mejora).map(e => e.id).map(x => [x, cant0.get(x) || 0]));
+    let mejora = !!(cfg.mejora && cant0.get(cfg.mejora)), cant = ed ? ed.cant : 1;
+    const bebs = !cfg.combo && P.bebida ? P.bebida.opciones.filter(b => items.has(b)) : [];
+    let beb = bebs.find(b => cant0.get(b)) || '';
+    const elegidas = () => [...[...xs].flatMap(([x, k]) => Array(k).fill(x)), ...(mejora ? [cfg.mejora] : []), ...(beb ? [beb] : [])];
+    const total = () => (it.precio + elegidas().reduce((s, x) => s + precioDe(x), 0)) * cant;
+    const mj = cfg.mejora && extras.get(cfg.mejora);
+    abrirHoja(`
+      <h2 class="pd-hoja-tit">${esc(it.nombre)}</h2>
+      <p class="pd-sub">${plata(it.precio)}${cfg.combo ? ' · ' + esc(cfg.combo) : ''}</p>
+      ${ing.length ? `<h3 class="pd-ficha-tit">${esc(P.quitar || 'Toca lo que no quieres')}</h3>
+      <div class="pd-ings">${ing.map((g, i) => g.fijo
+        ? `<span class="pd-ing fijo" title="${esc(P.fijo || 'Va siempre')}">${esc(g.n)}${g.x > 1 ? ' ×' + g.x : ''}</span>`
+        : `<button type="button" class="pd-ing${quitar.has(g.n) ? ' off' : ''}" data-ing="${i}" aria-pressed="${quitar.has(g.n)}">${esc(g.n)}${g.x > 1 ? ' ×' + g.x : ''}</button>`).join('')}</div>` : ''}
+      ${mj ? `<h3 class="pd-ficha-tit">${esc(P.mejora || 'Mejora tu burger')}</h3>
+      <label class="pd-op pd-mejora"><input type="checkbox" id="pd-mej" ${mejora ? 'checked' : ''}><span>${esc(mj.nombre)} <b>+${plata(mj.precio)}</b>${mj.desc ? `<small>${esc(mj.desc)}</small>` : ''}</span></label>` : ''}
+      <h3 class="pd-ficha-tit">${esc(P.extras_titulo || 'Agrega extras')}</h3>
+      <ul class="pd-xs">${[...xs.keys()].map(x => `<li><span>${esc(extras.get(x).nombre)} <b>+${plata(extras.get(x).precio)}</b></span>
+        <span class="pd-cant"><button type="button" class="pd-mini" data-xm="${x}" aria-label="Quitar ${esc(extras.get(x).nombre)}">−</button><span data-xn="${x}">${xs.get(x)}</span><button type="button" class="pd-mini" data-xp="${x}" aria-label="Sumar ${esc(extras.get(x).nombre)}">+</button></span></li>`).join('')}</ul>
+      ${bebs.length ? `<fieldset class="pd-tipo pd-bebida"><legend>${esc(P.bebida.titulo || '¿Con bebida?')}</legend>
+        ${['', ...bebs].map(b => `<label class="pd-op"><input type="radio" name="pd-beb" value="${b}" ${b === beb ? 'checked' : ''}><span>${b ? esc(items.get(b).nombre) + ` <b>+${plata(items.get(b).precio)}</b>` : esc(P.bebida.ninguna || 'Sin bebida')}</span></label>`).join('')}</fieldset>` : ''}
+      <div class="pd-ficha-cant"><span>Cantidad</span><span class="pd-cant"><button type="button" class="pd-mini" id="pd-cm" aria-label="Una menos">−</button><span id="pd-cn">${cant}</span><button type="button" class="pd-mini" id="pd-cp" aria-label="Una más">+</button></span></div>
+      <button type="button" class="pd-btn pd-btn-full" id="pd-ok">${esc(ed ? P.guardar || 'Guardar cambios' : P.boton || 'Agregar al pedido')} · <span id="pd-tot">${plata(total())}</span></button>`,
+      h => {
+        const tot = () => { $('#pd-tot', h).textContent = plata(total()); };
+        h.querySelectorAll('[data-ing]').forEach(b => b.onclick = () => {
+          const g = ing[b.dataset.ing].n; quitar.has(g) ? quitar.delete(g) : quitar.add(g);
+          b.classList.toggle('off', quitar.has(g)); b.setAttribute('aria-pressed', quitar.has(g));
+        });
+        const xn = (x, d) => { xs.set(x, Math.max(0, Math.min(5, xs.get(x) + d))); h.querySelector(`[data-xn="${x}"]`).textContent = xs.get(x); tot(); };
+        h.querySelectorAll('[data-xp]').forEach(b => b.onclick = () => xn(b.dataset.xp, 1));
+        h.querySelectorAll('[data-xm]').forEach(b => b.onclick = () => xn(b.dataset.xm, -1));
+        const m = $('#pd-mej', h); if (m) m.onchange = () => { mejora = m.checked; tot(); };
+        h.querySelectorAll('input[name=pd-beb]').forEach(r => r.onchange = () => { beb = r.value; tot(); });
+        const cn = d => { cant = Math.max(1, Math.min(10, cant + d)); $('#pd-cn', h).textContent = cant; tot(); };
+        $('#pd-cm', h).onclick = () => cn(-1); $('#pd-cp', h).onclick = () => cn(1);
+        $('#pd-ok', h).onclick = () => {
+          const q = ing.filter(g => quitar.has(g.n)).map(g => g.n);
+          if (ed) { carrito.splice(n, 1); }
+          agregar(it.id, elegidas(), cant, q, ed ? n : carrito.length);
+          ed ? abrirPedido() : h.close();
+        };
+      });
   }
 
   /* ---------- Hoja (dialog nativo: foco atrapado y Esc incluidos) ---------- */
@@ -164,7 +222,7 @@
     const lineas = carrito.map((l, n) => {
       const it = items.get(l.id);
       return `<li class="pd-linea">
-        <div><b>${esc(it.nombre)}</b>${l.extras.length ? `<small>+ ${l.extras.map(x => esc(extras.get(x).nombre)).join(', ')}</small>` : ''}</div>
+        <div><b>${esc(it.nombre)}</b>${detalle(l) ? `<small class="pd-sin">${esc(detalle(l))}</small>` : ''}${l.extras.length ? `<small>+ ${esc(extrasTxt(l))}</small>` : ''}${P && it.conExtras ? `<button type="button" class="pd-editar" data-editar="${n}">Editar</button>` : ''}</div>
         <div class="pd-cant">
           <button type="button" class="pd-mini" data-menos="${n}" aria-label="Quitar uno de ${esc(it.nombre)}">−</button>
           <span>${l.cant}</span>
@@ -194,6 +252,7 @@
       <button type="button" class="pd-btn pd-btn-full" id="pd-enviar">${R ? 'Reservar por WhatsApp' : 'Enviar pedido por WhatsApp'}</button>`,
       h => {
         h.querySelectorAll('[data-mas]').forEach(b => b.onclick = () => { carrito[b.dataset.mas].cant++; actualizarBarra(); abrirPedido(); });
+        h.querySelectorAll('[data-editar]').forEach(b => b.onclick = () => { const l = carrito[b.dataset.editar]; abrirFicha(items.get(l.id), +b.dataset.editar); });
         h.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { agregar(b.dataset.sug, []); abrirPedido(); });
         h.querySelectorAll('[data-menos]').forEach(b => b.onclick = () => {
           const l = carrito[b.dataset.menos]; l.cant--; if (!l.cant) carrito.splice(b.dataset.menos, 1);
@@ -263,7 +322,7 @@
       datos.nota ? `Nota: ${datos.nota}` : null].filter(x => x !== null).join('\n');
     const l = carrito.map(l => {
       const it = items.get(l.id);
-      return `${l.cant} × ${it.nombre} — ${plata(precioLinea(l))}` + (l.extras.length ? `\n   + ${l.extras.map(x => extras.get(x).nombre).join(', ')}` : '');
+      return `${l.cant} × ${it.nombre} — ${plata(precioLinea(l))}` + (detalle(l) ? `\n   ${detalle(l)}` : '') + (l.extras.length ? `\n   + ${extrasTxt(l)}` : '');
     }).join('\n');
     const dom = datos.tipo === 'domicilio', e = envioActual();
     const cuenta = !dom ? `Total: ${plata(subtotal())}`
@@ -284,8 +343,13 @@
   }
 
   /* Módulo de restaurante (window.REST): el pedido queda guardado en la base ANTES de abrir WhatsApp. El total, el envío y el stock los calcula la base;
-     las extras viajan como productos aparte (misma cantidad que su burger) para que el dueño vea todo en el dashboard. */
-  const lineasBase = () => carrito.flatMap(l => [{ producto: l.id, cantidad: l.cant }, ...l.extras.map(x => ({ producto: x, cantidad: l.cant }))]);
+     las extras viajan como productos aparte (misma cantidad que su burger) para que el dueño vea todo en el dashboard.
+     Con menu.personalizar cada burger lleva su número (grupo) y lo que se quitó (detalle), y la caja la muestra con sus cambios. */
+  const lineasBase = () => carrito.flatMap((l, i) => {
+    const g = P && i < 60 ? { grupo: i + 1 } : {};
+    return [{ producto: l.id, cantidad: l.cant, ...g, ...(P && detalle(l) ? { detalle: detalle(l) } : {}) },
+      ...[...cuenta(l.extras)].map(([x, k]) => ({ producto: x, cantidad: k * l.cant, ...g }))];
+  });
   const horaISO = hhmm => { const [h, m] = hhmm.split(':'); const d = new Date(); const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(d);
     const t = new Date(`${f}T${h.padStart(2, '0')}:${m}:00-05:00`); if (t < d) t.setDate(t.getDate() + 1); return t.toISOString(); };
   async function guardarEnBase() {

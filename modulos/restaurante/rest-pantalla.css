@@ -52,7 +52,7 @@ body.kiosco { background: var(--fx-deep-2); color: var(--fx-bg); overscroll-beha
 
 /* 3 · tu pedido */
 .kp-form { display: grid; gap: 18px; width: min(720px, 100%); margin: 0 auto; padding: 20px clamp(16px, 3vw, 28px) 40px; }
-.kp-lineas { list-style: none; display: grid; gap: 10px; }
+.kp-lineas { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0; }
 .kp-lineas li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: var(--fx-deep); border: 1px solid var(--fx-line-deep); font: 700 1.15rem var(--fx-font-txt); }
 .kp-total { display: flex; justify-content: space-between; align-items: baseline; font: 700 1.3rem var(--fx-font-txt); }
 .kp-total b { font: 800 2.2rem/1 var(--fx-font-txt); color: var(--fx-accent); }
@@ -115,3 +115,33 @@ body.kiosco { background: var(--fx-deep-2); color: var(--fx-bg); overscroll-beha
 .kp-extras-fila input:checked + span::before { content: "✓"; color: var(--fx-pop); margin-right: 10px; }
 .kp-extras-fila input:focus-visible + span { outline: 3px solid var(--fx-accent); outline-offset: 2px; }
 .kp-extras-acc { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-top: 20px; }
+
+/* Ficha de la burger (RESTDATA.personalizar): quitar ingredientes, doble carne, extras por cantidad, bebida y cantidad. Todo con el dedo (mín. 56 px). */
+.kp-sin[hidden] { display: none; }
+.kp-extras { max-height: 92vh; overflow: auto; overscroll-behavior: contain; }
+.kp-extras p small { margin-top: 4px; }
+.kp-f-tit { font: 700 1.35rem/1 var(--fx-font-disp); text-transform: uppercase; margin: 22px 0 12px; }
+.kp-ings { display: flex; flex-wrap: wrap; gap: 10px; }
+.kp-ing { min-height: 56px; padding: 0 20px; border-radius: 999px; border: 2px solid var(--fx-accent); background: color-mix(in srgb, var(--fx-accent) 14%, var(--fx-deep)); color: var(--fx-bg); font: 700 1.1rem var(--fx-font-txt); cursor: pointer; transition: transform .15s ease, opacity .15s ease; }
+.kp-ing:active { transform: scale(.96); }
+.kp-ing.off { opacity: .6; text-decoration: line-through; border-style: dashed; border-color: var(--fx-line-deep); background: transparent; }
+.kp-ing.off::before { content: "✕ "; }
+.kp-ing.fijo { display: inline-flex; align-items: center; cursor: default; border-color: transparent; background: var(--fx-deep-2); color: var(--fx-soft-2); }
+.kp-ing:focus-visible, .kp-editar:focus-visible { outline: 3px solid var(--fx-pop); outline-offset: 2px; }
+.kp-extras-fila span small { display: block; font: 400 .95rem var(--fx-font-txt); color: var(--fx-soft-2); }
+.kp-xs { list-style: none; display: grid; gap: 8px; padding: 0; margin: 0; }
+.kp-xs li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 4px; font: 700 1.15rem var(--fx-font-txt); }
+.kp-xs li b, .kp-bebs b { color: var(--fx-pop); }
+.kp-bebs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kp-bebs label { position: relative; }
+.kp-bebs input { position: absolute; opacity: 0; inset: 0; }
+.kp-bebs span { display: grid; gap: 4px; place-content: center; text-align: center; min-height: 72px; padding: 8px 12px; border-radius: 16px; border: 2px solid var(--fx-line-deep); font: 700 1.1rem var(--fx-font-txt); cursor: pointer; }
+.kp-bebs input:checked + span { border-color: var(--fx-accent); background: color-mix(in srgb, var(--fx-accent) 18%, var(--fx-deep)); }
+.kp-bebs input:focus-visible + span { outline: 3px solid var(--fx-accent); outline-offset: 2px; }
+.kp-f-cant { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; font: 700 1.35rem var(--fx-font-disp); text-transform: uppercase; }
+.kp-en { font-style: normal; display: inline-grid; place-items: center; min-width: 28px; height: 28px; margin-left: 6px; border-radius: 999px; background: var(--fx-deep); color: var(--fx-bg); font-size: 1rem; }
+.kp-lineas li > span:first-child { display: grid; gap: 4px; }
+.kp-lineas small { font: 600 1rem/1.25 var(--fx-font-txt); color: var(--fx-soft-2); }
+.kp-lineas .kp-l-sin { color: var(--fx-pop); }
+.kp-editar { justify-self: start; min-height: 44px; padding: 0 16px; margin-top: 4px; border-radius: 999px; border: 2px solid var(--fx-line-deep); background: transparent; color: var(--fx-bg); font: 700 1rem var(--fx-font-txt); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .kp-ing { transition: none; } }

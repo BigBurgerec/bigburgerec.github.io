@@ -192,3 +192,8 @@ dialog.rest-dialogo .acc { display: flex; gap: 10px; margin-top: 14px; justify-c
 .rp-espera { display: inline-block; margin-left: 8px; padding: 4px 10px; border-radius: 999px; font: 800 .82rem/1 var(--fx-font-txt); text-transform: uppercase; letter-spacing: .03em; vertical-align: middle; }
 .demora-naranja .rp-espera { background: #f28c28; color: #1a1a1a; }
 .demora-roja .rp-espera { background: var(--d-crit, #d03b3b); color: #fff; }
+/* Burgers personalizadas en la caja: cada burger con lo que se quitó (en color) y sus extras */
+.rp-burgers { list-style: none; display: grid; gap: 6px; margin: 6px 0; padding: 0; }
+.rp-burgers li { display: grid; gap: 2px; padding-left: 10px; border-left: 3px solid var(--fx-accent); }
+.rp-burgers .rp-sin { font-weight: 800; color: var(--fx-pop); }
+.rp-burgers .rp-ex { color: var(--fx-soft-2, inherit); }

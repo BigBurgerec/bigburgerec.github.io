@@ -683,24 +683,32 @@ to authenticated;
 -- Se puede volver a correr: actualiza nombre y precio sin duplicar. Los precios están en centavos.
 -- ATENCIÓN: los costos de envío por sector son DE EJEMPLO hasta que el cliente los confirme.
 insert into big_burger.productos (clave, nombre, categoria, precio_cent, lema, ingredientes, foto, cuenta_burger, controla_stock, activo, orden) values
-  ('clasica', 'La clásica', 'clasicas', 250, null, 'Pan tradicional, carne 140 g, lechuga, tomate y salsa de la casa', null, true, true, true, 0),
-  ('cheddar', 'La cheddar', 'clasicas', 300, null, 'Pan tradicional, carne 140 g, queso cheddar, lechuga, tomate y salsa de la casa', null, true, true, true, 1),
-  ('bacon', 'La bacon', 'clasicas', 350, null, 'Pan tradicional, carne 140 g, tocino, lechuga, tomate y salsa de la casa', null, true, true, true, 2),
-  ('bacon-cheese', 'Bacon Cheese', 'clasicas', 400, null, 'Pan tradicional, carne 140 g, queso cheddar, tocino, lechuga, tomate y salsa de la casa', null, true, true, true, 3),
-  ('americana', 'Americana', 'premium', 450, null, 'Pan de papa artesanal, carne 140 g, queso cheddar, vegetales, cebolla caramelizada y salsa de la casa', null, true, true, true, 4),
-  ('hawaiian-bbq', 'Hawaiian BBQ', 'premium', 500, null, 'Pan de papa artesanal, carne 140 g, queso cheddar, tocino, jamón, piña a la plancha, vegetales y salsa de la casa', null, true, true, true, 5),
-  ('doble-americana', 'Doble americana', 'premium', 550, null, 'Pan de papa artesanal, doble carne 140 g, doble queso cheddar, tocino y salsa de la casa', null, true, true, true, 6),
-  ('big-mapple', 'Big Mapple Burger', 'insignia', 600, 'Pan de papa artesanal', 'Pan de papa artesanal, carne 140 g, tocino, queso, queso labneh, miel maple y salsa de la casa', null, true, true, true, 7),
-  ('tocino-lovers', 'Tocino Lovers', 'insignia', 700, 'Pan de papa artesanal', 'Pan de papa artesanal, carne 140 g, doble queso, 4 tiras de tocino, cebolla caramelizada y salsa de la casa', null, true, true, true, 8),
-  ('portobello', 'Portobello', 'insignia', 750, 'Pan de papa artesanal', 'Pan de papa artesanal, carne 140 g, queso, tocino, queso labneh, champiñones portobello y salsa de la casa', null, true, true, true, 9),
-  ('bebida-gaseosa', 'Gaseosa personal', 'bebidas', 100, null, null, null, false, false, true, 10),
-  ('bebida-agua', 'Agua sin gas', 'bebidas', 75, null, null, null, false, false, true, 11),
-  ('bebida-jugo', 'Jugo natural', 'bebidas', 150, null, null, null, false, false, true, 12),
-  ('x-carne', 'Carne extra 140 g', 'extras', 150, null, null, null, false, false, true, 13),
-  ('x-queso', 'Queso cheddar extra', 'extras', 50, null, null, null, false, false, true, 14),
-  ('x-tocino', 'Tocino extra', 'extras', 75, null, null, null, false, false, true, 15)
+  ('roasted-beef', 'Roasted Beef', 'especiales', 1000, 'Combo Full Premium', 'Roast beef, Pan ciabatta, Holandés ×2, Tocino, Labneh ×2, Salsa de la casa ×2, Lechuga, Tomate', null, true, true, true, 0),
+  ('pulled-pork', 'Pulled Pork', 'especiales', 1000, 'Combo Full Premium', 'Pulled pork, Pan ciabatta, Holandés, Tocino, Labneh, Salsa de la casa, Lechuga, Tomate', null, true, true, true, 1),
+  ('big-gold', 'BIG GOLD', 'especiales', 1000, 'Combo Full Premium', 'Carne 140 g, Pan de papa, Pulled pork, Holandés, Labneh, Tocino, Salsa de la casa, Salsa de tomate', null, true, true, true, 2),
+  ('portobello', 'Portobello', 'especiales', 750, 'Especial de la casa', 'Carne 140 g, Pan de papa, Portobello, Tocino, Cheddar, Labneh, Lechuga, Tomate, Salsa de la casa, Salsa de tomate', null, true, true, true, 3),
+  ('americana', 'Americana', 'hamburguesas', 500, null, 'Carne 140 g, Pan de papa, Cheddar, Tocino, Cebolla, Lechuga, Tomate, Salsa de la casa, Salsa de tomate', null, true, true, true, 4),
+  ('tocino-lovers', 'Tocino Lovers', 'hamburguesas', 700, null, 'Carne 140 g, Pan de papa, Tocino ×4, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate', null, true, true, true, 5),
+  ('big-maple', 'Big Maple', 'hamburguesas', 600, null, 'Carne 140 g, Pan de papa, Tocino, Cheddar, Maple, Lechuga, Tomate, Salsa de la casa, Salsa de tomate', null, true, true, true, 6),
+  ('hawaiian', 'Hawaiian', 'hamburguesas', 550, null, 'Carne 140 g, Pan de papa, Piña, Tocino, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate', null, true, true, true, 7),
+  ('bacon-cheese', 'Bacon & Cheese', 'hamburguesas', 450, null, 'Carne 140 g, Pan de papa, Tocino, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate', null, true, true, true, 8),
+  ('bacon', 'Bacon', 'hamburguesas', 400, null, 'Carne 140 g, Pan de papa, Tocino, Lechuga, Tomate, Salsa de la casa, Salsa de tomate', null, true, true, true, 9),
+  ('cheddar', 'Cheddar', 'hamburguesas', 350, null, 'Carne 140 g, Pan de papa, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate', null, true, true, true, 10),
+  ('clasica', 'Clásica', 'hamburguesas', 300, null, 'Carne 140 g, Pan de papa, Lechuga, Tomate, Salsa de la casa, Salsa de tomate', null, true, true, true, 11),
+  ('jamaica-500', 'Jamaica 500 ml', 'bebidas', 175, null, null, null, false, false, true, 12),
+  ('jamaica-1l', 'Jamaica 1 litro', 'bebidas', 250, null, null, null, false, false, true, 13),
+  ('x-cheddar', 'Cheddar extra', 'extras', 100, null, null, null, false, false, true, 14),
+  ('x-holandes', 'Holandés extra', 'extras', 100, null, null, null, false, false, true, 15),
+  ('x-tocino', 'Tocino extra', 'extras', 100, null, null, null, false, false, true, 16),
+  ('x-pina', 'Piña extra', 'extras', 125, null, null, null, false, false, true, 17),
+  ('x-labneh', 'Labneh extra', 'extras', 200, null, null, null, false, false, true, 18),
+  ('x-portobello', 'Portobello extra', 'extras', 250, null, null, null, false, false, true, 19),
+  ('up-doble', 'Doble carne premium', 'mejoras', 200, null, 'Hazla más grande · 2 carnes · 280 g', null, false, false, true, 20)
 on conflict (clave) do update set nombre = excluded.nombre, categoria = excluded.categoria, precio_cent = excluded.precio_cent, lema = excluded.lema,
-  ingredientes = excluded.ingredientes, foto = excluded.foto, cuenta_burger = excluded.cuenta_burger, controla_stock = excluded.controla_stock, orden = excluded.orden;
+  ingredientes = excluded.ingredientes, foto = excluded.foto, cuenta_burger = excluded.cuenta_burger, controla_stock = excluded.controla_stock, activo = true, orden = excluded.orden;
+
+-- Productos que salieron de la carta: quedan inactivos (no se borran porque las ventas viejas los nombran).
+update big_burger.productos set activo = false where clave in ('big-mapple', 'hawaiian-bbq', 'doble-americana', 'bebida-gaseosa', 'bebida-agua', 'bebida-jugo', 'x-carne', 'x-queso');
 
 -- Sin sectores de entrega todavía (solo para llevar). Se agregan después con sector_guardar(nombre, costo_cent, true, orden) o regenerando esta semilla.
 
@@ -914,3 +922,124 @@ revoke all on function big_burger.es_pantalla(), big_burger._vencido(big_burger.
   big_burger._crear_venta(text, text, text, uuid, text, text, text, text, text, text, text, timestamptz, int, jsonb, text) from public, anon, authenticated;
 grant execute on function big_burger.pantalla_yo(), big_burger.pedido_local(text, text, text, jsonb) to authenticated;   -- cada una comprueba el rol por dentro
 -- create or replace conserva los permisos que ya tenían (es_staff, _venta_estado, pedidos_pendientes, pedido_resolver, ventas_hoy, equipo_guardar).
+
+-- ===== 011_lineas_personalizadas.sql =====
+-- Módulo de restaurante · 011 burgers personalizadas (origen: Big Burger, dic 2026).
+-- El cliente quita ingredientes («sin cebolla») y suma extras, doble carne y bebida a CADA burger, y lo puede cambiar en el carrito.
+-- Cada línea del pedido trae opcionalmente:
+--   grupo   = número de la burger dentro del pedido (1, 2, 3…): une la burger con sus extras, su doble carne y su bebida.
+--   detalle = lo que el cliente quitó, en palabras («Sin cebolla, Sin tomate»). Es una nota para cocina: no cambia el precio.
+-- Los precios y el total siguen saliendo SOLO de la base (§4.5); el navegador solo manda productos, cantidades, grupo y detalle.
+-- Las líneas ya no se funden si son de burgers distintas (antes, dos Clásicas con cambios distintos quedaban en una sola línea).
+-- REEMPLAZA de forma explícita (create or replace): _crear_venta con modo, pedidos_pendientes, pedido_resolver y ventas_hoy (todas de 008).
+-- Las líneas viejas (sin grupo ni detalle) se siguen leyendo igual.
+
+alter table big_burger.venta_lineas
+  add column grupo int check (grupo is null or grupo between 1 and 60),
+  add column detalle text check (detalle is null or length(detalle) <= 300);
+
+-- Motor de ventas: valida, calcula con los precios de la base y guarda cada línea con su grupo y su detalle.
+-- Tope por producto: la suma del pedido (todas sus burgers) no pasa de config.max_unidades_linea.
+create or replace function big_burger._crear_venta(
+  p_canal text, p_origen text, p_estado text, p_staff uuid, p_clave text, p_cliente text, p_telefono text, p_sector text,
+  p_direccion text, p_maps text, p_nota text, p_programado timestamptz, p_envio int, p_lineas jsonb, p_modo text
+) returns bigint language plpgsql security definer set search_path = '' as $$
+declare
+  d date := big_burger.hoy_ec(); maxl int := (select max_unidades_linea from big_burger.config where id = 1);
+  it record; prod big_burger.productos; id_v bigint; tot int := 0; uni int := 0; burg int := 0; num int; lineas jsonb;
+begin
+  perform pg_advisory_xact_lock(hashtext('big_burger.ventas'));
+  begin
+    if jsonb_typeof(p_lineas) <> 'array' or jsonb_array_length(p_lineas) not between 1 and 80 then raise exception 'x'; end if;
+    if exists (select 1 from jsonb_array_elements(p_lineas) as e (v)
+               where jsonb_typeof(e.v) <> 'object' or e.v->>'producto' is null or (e.v->>'cantidad')::int is null
+                  or coalesce((e.v->>'grupo')::int, 1) not between 1 and 60 or length(coalesce(e.v->>'detalle', '')) > 300) then
+      raise exception 'x';
+    end if;
+    -- la misma línea repetida (mismo producto, grupo y detalle) se suma; burgers distintas quedan separadas y en el orden del cliente
+    select jsonb_agg(jsonb_build_object('producto', producto, 'cantidad', cant, 'grupo', grupo, 'detalle', det) order by primero) into lineas
+    from (select producto, grupo, det, sum(cantidad)::int as cant, min(n) as primero
+          from (select e.v->>'producto' as producto, (e.v->>'cantidad')::int as cantidad, (e.v->>'grupo')::int as grupo,
+                       nullif(trim(coalesce(e.v->>'detalle', '')), '') as det, e.n
+                from jsonb_array_elements(p_lineas) with ordinality as e (v, n)) x
+          group by producto, grupo, det) g;
+    if lineas is null then raise exception 'x'; end if;
+  exception when others then
+    raise exception 'El pedido no es válido.';
+  end;
+  if exists (select 1 from jsonb_array_elements(p_lineas) as e (v) where (e.v->>'cantidad')::int < 1) then
+    raise exception 'Cada producto lleva entre 1 y % unidades.', maxl;
+  end if;
+  for it in select producto, sum(cantidad)::int as cantidad from jsonb_to_recordset(lineas) as x (producto text, cantidad int) group by producto loop
+    if it.cantidad > maxl then raise exception 'Cada producto lleva entre 1 y % unidades.', maxl; end if;
+    select * into prod from big_burger.productos where clave = it.producto and activo;
+    if not found then raise exception 'Uno de los productos ya no está disponible.'; end if;
+    perform big_burger._hay_stock(it.producto, it.cantidad, d);
+    tot := tot + prod.precio_cent * it.cantidad; uni := uni + it.cantidad;
+    if prod.cuenta_burger then burg := burg + it.cantidad; end if;
+  end loop;
+  select coalesce(max(numero), 0) + 1 into num from big_burger.ventas where dia = d;
+  insert into big_burger.ventas (dia, numero, canal, origen, modo, estado, clave, staff_id, cliente, telefono, sector, direccion, maps_url, nota, programado,
+                                 envio_cent, total_cent, unidades, hamburguesas, resuelto_en)
+  values (d, num, p_canal, p_origen, p_modo, p_estado, p_clave, p_staff, p_cliente, p_telefono, p_sector, p_direccion, p_maps, p_nota, p_programado,
+          p_envio, tot + p_envio, uni, burg, case when p_estado = 'confirmada' then now() end)
+  returning id into id_v;
+  insert into big_burger.venta_lineas (venta_id, producto, nombre, cantidad, precio_cent, cuenta_burger, grupo, detalle)
+    select id_v, t.producto, p.nombre, t.cantidad, p.precio_cent, p.cuenta_burger, t.grupo, t.detalle
+    from (select e.v->>'producto' as producto, (e.v->>'cantidad')::int as cantidad, (e.v->>'grupo')::int as grupo, e.v->>'detalle' as detalle, e.n
+          from jsonb_array_elements(lineas) with ordinality as e (v, n)) t
+    join big_burger.productos p on p.clave = t.producto
+    order by t.n;
+  if p_estado = 'confirmada' then perform big_burger._descontar_stock(id_v, p_staff); end if;
+  return id_v;
+end $$;
+
+-- Pedidos que esperan a la caja: cada línea con su grupo y su detalle, para mostrar cada burger con sus cambios.
+create or replace function big_burger.pedidos_pendientes() returns json language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not big_burger.es_staff() then raise exception 'Solo el personal.'; end if;
+  return coalesce((select json_agg(x order by (x->>'id')::bigint) from (
+    select json_build_object('id', v.id, 'numero', v.numero, 'canal', v.canal, 'origen', v.origen, 'modo', v.modo, 'cliente', v.cliente, 'telefono', v.telefono,
+        'sector', v.sector, 'direccion', v.direccion, 'maps_url', v.maps_url, 'nota', v.nota, 'programado', v.programado, 'envio_cent', v.envio_cent,
+        'total_cent', v.total_cent, 'unidades', v.unidades, 'creado', v.creado, 'vencido', big_burger._vencido(v),
+        'lineas', (select json_agg(json_build_object('nombre', l.nombre, 'cantidad', l.cantidad, 'producto', l.producto, 'grupo', l.grupo, 'detalle', l.detalle,
+                     'cuenta_burger', l.cuenta_burger) order by l.id) from big_burger.venta_lineas l where l.venta_id = v.id)) as x
+    from big_burger.ventas v where v.estado = 'pendiente' order by v.id limit 60) t), '[]'::json);
+end $$;
+
+create or replace function big_burger.ventas_hoy() returns json language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not big_burger.es_staff() then raise exception 'Solo el personal.'; end if;
+  return coalesce((select json_agg(x order by (x->>'id')::bigint desc) from (
+    select json_build_object('id', v.id, 'numero', v.numero, 'canal', v.canal, 'origen', v.origen, 'modo', v.modo, 'cliente', v.cliente, 'estado', v.estado,
+        'total_cent', v.total_cent, 'unidades', v.unidades, 'creado', v.creado, 'quien', s.nombre, 'puede_anular', v.estado = 'confirmada' and (big_burger.es_admin()
+           or (v.staff_id = auth.uid() and now() - coalesce(v.resuelto_en, v.creado) <= make_interval(mins => (select anular_minutos from big_burger.config where id = 1)))),
+        'lineas', (select json_agg(json_build_object('nombre', l.nombre, 'cantidad', l.cantidad, 'producto', l.producto, 'grupo', l.grupo, 'detalle', l.detalle,
+                     'cuenta_burger', l.cuenta_burger) order by l.id) from big_burger.venta_lineas l where l.venta_id = v.id)) as x
+    from big_burger.ventas v left join big_burger.staff s on s.user_id = v.staff_id
+    where v.dia = big_burger.hoy_ec() and v.estado in ('confirmada', 'anulada') and (big_burger.es_admin() or v.staff_id = auth.uid())
+    order by v.id desc limit 100) t), '[]'::json);
+end $$;
+-- Aceptar o rechazar (igual que en 008): el stock se revisa con el total de cada producto, porque ahora un producto puede venir en varias líneas.
+create or replace function big_burger.pedido_resolver(p_id bigint, p_accion text) returns void language plpgsql security definer set search_path = '' as $$
+declare v big_burger.ventas; l record;
+begin
+  if not big_burger.es_staff() then raise exception 'Solo el personal.'; end if;
+  if p_accion not in ('confirmar', 'rechazar') then raise exception 'Acción no válida.'; end if;
+  perform pg_advisory_xact_lock(hashtext('big_burger.ventas'));
+  select * into v from big_burger.ventas where id = p_id for update;
+  if not found or v.origen not in ('web', 'pantalla') then raise exception 'No existe ese pedido.'; end if;
+  if v.estado <> 'pendiente' then raise exception 'Ese pedido ya fue resuelto.'; end if;
+  if p_accion = 'rechazar' then
+    update big_burger.ventas set estado = 'rechazada', staff_id = auth.uid(), resuelto_en = now() where id = p_id;
+    return;
+  end if;
+  if big_burger._vencido(v) then raise exception 'Este pedido venció: solo se puede rechazar.'; end if;
+  for l in select producto, sum(cantidad)::int as cantidad from big_burger.venta_lineas where venta_id = p_id group by producto loop
+    perform big_burger._hay_stock(l.producto, l.cantidad, v.dia);
+  end loop;
+  update big_burger.ventas set estado = 'confirmada', staff_id = auth.uid(), resuelto_en = now() where id = p_id;
+  perform big_burger._descontar_stock(p_id, auth.uid());
+end $$;
+
+-- create or replace conserva los permisos que ya tenían.

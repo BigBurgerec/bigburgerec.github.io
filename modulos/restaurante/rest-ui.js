@@ -65,5 +65,19 @@
     if (window.REST.haySesion()) verificar(); else mostrarEntrada();
   }
 
-  window.RUI = { TZ, esc, plata, num, hhmm, fechaLarga, diaCorto, canalTxt, origenTxt, modoTxt, hace, $, $$, aviso, tooltip, sesion };
+  /* Líneas de un pedido para la caja. Si traen grupo (burgers personalizadas, migración 011) se muestra cada burger con lo que se quitó y sus extras;
+     si no, la lista corta de siempre («2× Texas · 1× Papas»). */
+  function lineasHtml(ls) {
+    ls = ls || [];
+    if (!ls.some(l => l.grupo)) return `<b>${ls.map(l => `${l.cantidad}× ${esc(l.nombre)}`).join(' · ')}</b>`;
+    const grupos = new Map(), sueltas = [];
+    ls.forEach(l => l.grupo ? (grupos.get(l.grupo) || grupos.set(l.grupo, []).get(l.grupo)).push(l) : sueltas.push(l));
+    const fila = g => {
+      const base = g.find(l => l.cuenta_burger) || g[0], n = base.cantidad, resto = g.filter(l => l !== base);
+      const ex = resto.map(l => esc(l.nombre) + (l.cantidad / n > 1 ? ' ×' + (l.cantidad % n ? l.cantidad : l.cantidad / n) : '')).join(', ');
+      return `<li><b>${n}× ${esc(base.nombre)}</b>${base.detalle ? `<span class="rp-sin">${esc(base.detalle)}</span>` : ''}${ex ? `<span class="rp-ex">+ ${ex}${n > 1 ? ' (cada una)' : ''}</span>` : ''}</li>`;
+    };
+    return `<ul class="rp-burgers">${[...grupos.values()].map(fila).join('')}${sueltas.map(l => `<li><b>${l.cantidad}× ${esc(l.nombre)}</b></li>`).join('')}</ul>`;
+  }
+  window.RUI = { TZ, esc, plata, num, hhmm, fechaLarga, diaCorto, canalTxt, origenTxt, modoTxt, hace, $, $$, aviso, tooltip, sesion, lineasHtml };
 })();

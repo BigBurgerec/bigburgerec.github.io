@@ -106,3 +106,21 @@
 .pd-sug.on { border-color: var(--fx-accent); }
 .pd-sug i { position: absolute; top: -8px; right: -8px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center;
   background: var(--fx-accent); color: var(--fx-sobre-acento, var(--fx-deep)); font: 800 .85rem/1 var(--fx-font-txt); font-style: normal; }
+
+/* Ficha de la burger (menu.personalizar): quitar ingredientes con un toque, extras por cantidad, mejora, bebida y cantidad */
+.pd-ficha-tit { font: 800 1.05rem/1.2 var(--fx-font-disp); text-transform: uppercase; margin: 16px 0 10px; }
+.pd-ings { display: flex; flex-wrap: wrap; gap: 8px; }
+.pd-ing { font: 600 .98rem/1 var(--fx-font-txt); min-height: 44px; padding: 0 14px; border: 2px solid var(--fx-deep); border-radius: 999px; background: var(--fx-paper); color: var(--fx-ink); cursor: pointer; transition: transform var(--fx-fast) var(--fx-ease), opacity var(--fx-fast); }
+.pd-ing:active { transform: scale(.96); }
+.pd-ing.off { opacity: .55; text-decoration: line-through; border-style: dashed; background: transparent; }
+.pd-ing.fijo { display: inline-flex; align-items: center; cursor: default; border-color: transparent; background: color-mix(in srgb, var(--fx-deep) 10%, transparent); }
+.pd-ing:focus-visible, .pd-editar:focus-visible { outline: 3px solid var(--fx-pop); outline-offset: 2px; }
+.pd-xs { list-style: none; margin: 0; padding: 0; }
+.pd-xs li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; font: 500 1rem/1.2 var(--fx-font-txt); }
+.pd-xs b, .pd-mejora b, .pd-bebida b { color: var(--fx-pop); }
+.pd-mejora { display: block; }
+.pd-ficha-cant { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 14px; font: 800 1.05rem/1 var(--fx-font-disp); text-transform: uppercase; }
+.pd-linea .pd-sin { color: var(--fx-pop); opacity: 1; }
+.pd-editar { display: block; margin-top: 6px; min-height: 32px; padding: 0 12px; border: 2px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 700 .85rem/1 var(--fx-font-txt); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .pd-ing { transition: none; } }
+.pd-op input:checked + span b { color: inherit; }

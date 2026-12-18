@@ -1,11 +1,11 @@
 /* Módulo de restaurante · pantalla de ventas del personal: registrar ventas del local con un toque, confirmar pedidos de la web y anular errores.
    El total y el stock los calcula la base; aquí solo se arma la lista. Todo texto de la base va con esc(). */
 (() => {
-  const { $, $$, esc, plata, hhmm, hace, canalTxt, origenTxt, modoTxt, aviso } = window.RUI, R = window.RESTDATA;
+  const { $, $$, esc, plata, hhmm, hace, canalTxt, origenTxt, modoTxt, aviso, lineasHtml } = window.RUI, R = window.RESTDATA;
   const ticket = new Map();          // clave → cantidad
   let productos = [], yo = null, clave = null, ocupado = false, timer = null;
   const nuevaClave = () => (crypto.randomUUID ? crypto.randomUUID() : 'k' + Date.now() + Math.random().toString(36).slice(2));
-  const GRUPOS = [['Hamburguesas', p => p.cuenta_burger], ['Papas y bebidas', p => !p.cuenta_burger && p.categoria !== 'extras'], ['Extras', p => p.categoria === 'extras']];
+  const GRUPOS = [['Hamburguesas', p => p.cuenta_burger], ['Papas y bebidas', p => !p.cuenta_burger && p.categoria !== 'extras' && p.categoria !== 'mejoras'], ['Extras', p => p.categoria === 'extras' || p.categoria === 'mejoras']];
 
   function estadoStock(p) { if (!p.controla_stock || p.quedan == null) return null; return p.quedan <= 0 ? 'agotado' : p.quedan <= R.stock_bajo ? 'bajo' : 'ok'; }
   function pintarBotones() {
@@ -70,7 +70,7 @@
       primeraCarga = false;
       const vivos = ps.filter(p => !p.vencido).length; n.hidden = !vivos; n.textContent = vivos;
       $('#rp-pedidos').innerHTML = ps.length ? ps.map(p => `<article class="rest-tarjeta rp-item${p.origen === 'pantalla' ? ' de-pantalla' : ''}${demora(p)}"><header><h3>#${p.numero} · ${esc(p.cliente)}${demora(p) ? ` <span class="rp-espera">Esperando ${espera(p)} min</span>` : ''}</h3><span>${etiquetas(p)}</span></header>
-        <p><b>${p.lineas.map(l => `${l.cantidad}× ${esc(l.nombre)}`).join(' · ')}</b></p>
+        <div class="rp-lin">${lineasHtml(p.lineas)}</div>
         <p>Total <b>${plata(p.total_cent)}</b>${p.envio_cent ? ` (incluye envío ${plata(p.envio_cent)})` : ''} · llegó ${hace(p.creado)}${p.programado ? ` · para las ${hhmm(p.programado)}` : ''}</p>
         ${p.canal === 'domicilio' ? `<p>${esc(p.sector)} · ${esc(p.direccion)} ${mapsOk(p.maps_url) ? `· <a class="enlace" href="${esc(p.maps_url)}" target="_blank" rel="noopener">Abrir en Google Maps</a>` : ''}</p>` : ''}
         ${p.nota ? `<p class="rp-nota">Nota para cocina: ${esc(p.nota)}</p>` : ''}
@@ -88,7 +88,7 @@
     try {
       const vs = await window.REST.rpc('ventas_hoy');
       $('#rp-ventas').innerHTML = vs.length ? vs.map(v => `<article class="rest-tarjeta rp-item"><header><h3>#${v.numero} · ${plata(v.total_cent)}</h3><span>${v.origen && v.origen !== 'staff' ? `<span class="rp-tag origen-${esc(v.origen)}">${esc(origenTxt(v.origen))}</span> ` : ''}<span class="rp-tag ${v.estado === 'anulada' ? 'anulada' : v.canal}">${v.estado === 'anulada' ? 'Anulada' : v.origen === 'pantalla' ? esc(modoTxt(v.modo)) : canalTxt(v.canal)}</span></span></header>
-        <p>${v.lineas.map(l => `${l.cantidad}× ${esc(l.nombre)}`).join(' · ')}</p><p>${v.cliente ? esc(v.cliente) + ' · ' : ''}${hhmm(v.creado)}${yo.rol === 'admin' && v.quien ? ' · ' + esc(v.quien) : ''}</p>
+        <div class="rp-lin">${lineasHtml(v.lineas)}</div><p>${v.cliente ? esc(v.cliente) + ' · ' : ''}${hhmm(v.creado)}${yo.rol === 'admin' && v.quien ? ' · ' + esc(v.quien) : ''}</p>
         ${v.puede_anular ? `<div class="acc"><button type="button" class="rest-btn peligro chico" data-anular="${v.id}">Anular</button></div>` : ''}</article>`).join('')
         : '<p class="rest-sub">Todavía no hay ventas hoy.</p>';
       $$('[data-anular]').forEach(b => b.onclick = () => anular(+b.dataset.anular));
