@@ -175,7 +175,7 @@ window.MENU = {
           "nombre": "Americana",
           "precio": 500,
           "lema": null,
-          "desc": "Carne 140 g, Pan de papa, Cheddar, Tocino, Cebolla, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
+          "desc": "Cheddar, Tocino, Cebolla, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
           "ingredientes": [
             {
               "n": "Carne 140 g",
@@ -214,7 +214,7 @@ window.MENU = {
           "nombre": "Tocino Lovers",
           "precio": 700,
           "lema": null,
-          "desc": "Carne 140 g, Pan de papa, Tocino ×4, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
+          "desc": "Tocino ×4, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
           "ingredientes": [
             {
               "n": "Carne 140 g",
@@ -251,7 +251,7 @@ window.MENU = {
           "nombre": "Big Maple",
           "precio": 600,
           "lema": null,
-          "desc": "Carne 140 g, Pan de papa, Tocino, Cheddar, Maple, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
+          "desc": "Tocino, Cheddar, Maple, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
           "ingredientes": [
             {
               "n": "Carne 140 g",
@@ -290,7 +290,7 @@ window.MENU = {
           "nombre": "Hawaiian",
           "precio": 550,
           "lema": null,
-          "desc": "Carne 140 g, Pan de papa, Piña, Tocino, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
+          "desc": "Piña, Tocino, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
           "ingredientes": [
             {
               "n": "Carne 140 g",
@@ -329,7 +329,7 @@ window.MENU = {
           "nombre": "Bacon & Cheese",
           "precio": 450,
           "lema": null,
-          "desc": "Carne 140 g, Pan de papa, Tocino, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
+          "desc": "Tocino, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
           "ingredientes": [
             {
               "n": "Carne 140 g",
@@ -365,7 +365,7 @@ window.MENU = {
           "nombre": "Bacon",
           "precio": 400,
           "lema": null,
-          "desc": "Carne 140 g, Pan de papa, Tocino, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
+          "desc": "Tocino, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
           "ingredientes": [
             {
               "n": "Carne 140 g",
@@ -398,7 +398,7 @@ window.MENU = {
           "nombre": "Cheddar",
           "precio": 350,
           "lema": null,
-          "desc": "Carne 140 g, Pan de papa, Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
+          "desc": "Cheddar, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
           "ingredientes": [
             {
               "n": "Carne 140 g",
@@ -431,7 +431,7 @@ window.MENU = {
           "nombre": "Clásica",
           "precio": 300,
           "lema": null,
-          "desc": "Carne 140 g, Pan de papa, Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
+          "desc": "Lechuga, Tomate, Salsa de la casa, Salsa de tomate",
           "ingredientes": [
             {
               "n": "Carne 140 g",
@@ -540,5 +540,6 @@ window.MENU = {
     "boton": "Agregar al pedido",
     "guardar": "Guardar cambios",
     "extras_titulo": "Agrega extras"
-  }
+  },
+  "saltos": true
 };

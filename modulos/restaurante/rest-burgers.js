@@ -32,6 +32,10 @@
   }
 
   function detalle(b) {
+    if (!$('#rb-det-tit')) {   // restaurante.vitrina_simple: sin sección de detalle; el enlace de la portada abre la ficha de la burger
+      const d = $('#rb-desc'); if (d) d.onclick = e => { if (b.id && window.Pedido) { e.preventDefault(); window.Pedido.abrirProducto(b.id); } };
+      return;
+    }
     $('#rb-det-tit').innerHTML = `<span>${esc(T.lleva)}</span>${esc(b.nombre)}`;
     const ing = (b.ingredientes || '').split(/,\s*| y (?=[a-záéíóúñ])/i).map(x => x.trim()).filter(Boolean);
     $('#rb-fichas').innerHTML = ing.length ? ing.map(x => `<span class="rb-ficha">${esc(x[0].toUpperCase() + x.slice(1))}</span>`).join('') : `<span class="rb-ficha">${esc(T.sin_ingredientes)}</span>`;
@@ -57,7 +61,7 @@
 
   /* ---------- categorías en fila ---------- */
   const cats = R.categorias.map(c => { const v = V.find(b => b.id && c.ids.includes(b.id)); return { ...c, corte: (v && v.corte) || c.corte, alt: (v && v.alt) || c.alt }; });
-  $('#rb-cats').innerHTML = cats.map(c => `<a class="rb-cat" href="#cat-${esc(c.id)}"><div class="foto">${c.corte ? `<img src="${esc(c.corte)}" alt="" loading="lazy">` : `<img class="marca-agua" src="${esc(R.logo)}" alt="" loading="lazy">`}</div>
+  if ($('#rb-cats')) $('#rb-cats').innerHTML = cats.map(c => `<a class="rb-cat" href="#cat-${esc(c.id)}"><div class="foto">${c.corte ? `<img src="${esc(c.corte)}" alt="" loading="lazy">` : `<img class="marca-agua" src="${esc(R.logo)}" alt="" loading="lazy">`}</div>
     <h3>${esc(c.nombre)} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></h3><p>${esc(c.sub)}</p></a>`).join('');
 
   /* ---------- contador LED ---------- */

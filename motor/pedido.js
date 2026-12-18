@@ -60,6 +60,7 @@
     const raiz = $(sel);
     if (M.vista === 'pestanas') pintarPestanas(raiz);
     else raiz.innerHTML = `
+      ${M.saltos ? `<nav class="pd-saltos" aria-label="Categorías de la carta">${M.categorias.map(c => `<a href="#cat-${c.id}">${esc(c.nombre)}</a>`).join('')}</nav>` : ''}
       ${temporadaHtml(M.temporada)}
       ${M.categorias.map(c => `
         <section class="pd-cat" aria-labelledby="cat-${c.id}">

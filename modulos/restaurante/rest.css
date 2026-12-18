@@ -190,3 +190,4 @@ body.rb-pagina { background: var(--fx-deep-2); color: var(--fx-bg); }
   .rb-slide, .rb-glow, .rb-filas, .rest-tip, .rd-atenuado { transition: none; }
   .rb-fila span, .rb-sello svg.giro, .rd-vivo i, .rd-feed .nuevo { animation: none; }
 }
+.rb-pagina { --pd-saltos-top: 66px; --pd-saltos-fondo: var(--fx-deep-2); }   /* botones de la carta debajo de la cabecera fija */
